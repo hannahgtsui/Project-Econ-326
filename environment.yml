@@ -1,0 +1,16 @@
+name: econ326
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - jupyterlab
+  - ipykernel
+  - pandas
+  - openpyxl
+  - r-base
+  - r-irkernel
+  - r-readxl
+  - r-dplyr
+  - r-tidyr
+  - r-ggplot2

@@ -63,7 +63,7 @@ O*NET suboccupation ratings are first averaged within six-digit occupations. Eac
 
 Summary statistics report the number of observations, mean, sample standard deviation, minimum, and maximum. Occupation-group indicators are included as separate rows.
 
-## Proposed regression
+## Main regression
 
 The main model is:
 
@@ -73,7 +73,7 @@ $$
 
 Here, \(i\) represents an occupation. The coefficients on AI exposure and human skills describe their wage associations while holding the included variables constant.
 
-We plan to estimate ordinary least squares regressions with HC3 robust standard errors and report two-sided tests and 95% confidence intervals. For a standardized variable, a one-standard-deviation increase is associated with an approximate wage difference of $100\beta$ percent. The exact percentage difference is $100(e^\beta-1)$.
+The notebook estimates ordinary least squares models and an employment-weighted robustness model. It computes HC1 heteroskedasticity-robust standard errors and two-sided p-values for the reported coefficients, and uses the HC1 covariance matrix to test whether the communication and problem-solving coefficients in Model 4 are equal. For a standardized variable in the main model, a one-standard-deviation increase is associated with an approximate wage difference of $100\beta$ percent. The exact percentage difference is $100(e^\beta-1)$.
 
 ## Model evaluation and further analysis
 
@@ -84,7 +84,7 @@ A further specification will replace the combined human-skills index with the co
 ## Repository contents
 
 - `Econ326_Data/` — downloaded source datasets.
-- `Econ 326 Project.ipynb` — R notebook for data preparation and analysis.
+- `Econ 326 Project - Updated .ipynb` — R notebook for data preparation and analysis.
 - `analysis_data_2025.csv` — cleaned dataset exported by the notebook.
 - `summary_statistics.csv` — summary table exported by the notebook.
 - `README.md` — project overview and instructions.
@@ -93,7 +93,7 @@ The CSV files are generated outputs and must be exported after running the corre
 
 ## Running the analysis
 
-Open the notebook in JupyterLab using an **R kernel**.
+Open the notebook from the repository root in JupyterLab using an **R kernel**. See [the environment guide](ENVIRONMENT.md) for the Conda setup and input checks.
 
 Install the data preparation and plotting packages once:
 
@@ -101,13 +101,7 @@ Install the data preparation and plotting packages once:
 install.packages(c("readxl", "dplyr", "tidyr", "ggplot2"))
 ```
 
-For the planned robust regression inference:
-
-```r
-install.packages(c("sandwich", "lmtest"))
-```
-
-Update the notebook’s file paths to match your local repository, then run the cells from top to bottom. Use the specified O*NET 27.0 release to reproduce the skill measures.
+Run the cells from top to bottom. Section 8 requires the May 2019 workbook and `CPIAUCNS.csv` in their existing locations under `Econ326_Data/`. Use the specified O*NET 27.0 release to reproduce the skill measures.
 
 ## Limitations
 

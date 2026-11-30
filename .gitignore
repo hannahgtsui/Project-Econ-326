@@ -1,0 +1,26 @@
+# Local notebook and editor state
+.ipynb_checkpoints/
+.vscode/
+/launch-jupyterlab.ps1
+
+# Local Python and Conda environments
+.venv/
+venv/
+.virtualenv/
+virtualenv/
+.conda/
+.env/
+env/
+envs/
+/econ326/
+__pycache__/
+*.py[cod]
+
+# Temporary and backup files
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*~
+~$*
